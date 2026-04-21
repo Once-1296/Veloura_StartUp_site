@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veloura — Rent Luxury Jewelry in India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─────────────────────────────
+       TOKENS
+    ───────────────────────────── */
+    :root {
+      --bg:        #0E0E0E;
+      --bg-2:      #141414;
+      --bg-3:      #1A1A1A;
+      --gold:      #C9A84C;
+      --gold-soft: rgba(201,168,76,0.18);
+      --gold-line: rgba(201,168,76,0.25);
+      --white:     #F5F0E8;
+      --muted:     rgba(245,240,232,0.55);
+      --serif:     'Cormorant Garamond', Georgia, serif;
+      --sans:      'Jost', sans-serif;
+      --radius:    4px;
+      --transition: 0.25s ease;
+    }
+
+    /* ─────────────────────────────
+       RESET & BASE
+    ───────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { text-decoration: none; color: inherit; }
+    ul  { list-style: none; }
+
+    /* ─────────────────────────────
+       UTILITY
+    ───────────────────────────── */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .section    { padding: 88px 0; }
+    .section-sm { padding: 64px 0; }
+
+    .label {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .heading {
+      font-family: var(--serif);
+      font-weight: 300;
+      line-height: 1.12;
+      color: var(--white);
+    }
+    .heading-xl  { font-size: clamp(2.4rem, 5vw, 4.2rem); }
+    .heading-lg  { font-size: clamp(1.9rem, 3.5vw, 3rem); }
+    .heading-md  { font-size: clamp(1.4rem, 2.5vw, 2rem); }
+
+    .body-text {
+      font-weight: 300;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+
+    .gold-line {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.7;
+      margin: 20px 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 13px 28px;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition);
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--bg);
+    }
+    .btn-gold:hover {
+      background: #d4b561;
+      box-shadow: 0 8px 28px rgba(201,168,76,0.28);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(245,240,232,0.3);
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold-line);
+      padding: 10px 22px;
+    }
+    .btn-ghost:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+
+    /* Fade-in reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ─────────────────────────────
+       NAVBAR
+    ───────────────────────────── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      transition: background 0.3s, border-color 0.3s;
+      border-bottom: 1px solid transparent;
+    }
+    #navbar.scrolled {
+      background: rgba(14,14,14,0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-color: var(--gold-line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+    .nav-logo span { font-style: italic; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .nav-links a {
+      font-size: 0.73rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px; height: 1px;
+      background: var(--white);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* Mobile menu */
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: rgba(14,14,14,0.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--gold-line);
+      z-index: 199;
+      padding: 24px;
+      flex-direction: column;
+      gap: 20px;
+    }
+    #mobile-menu.open { display: flex; }
+    #mobile-menu a {
+      font-size: 0.88rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(245,240,232,0.07);
+      transition: color var(--transition);
+    }
+    #mobile-menu a:hover { color: var(--gold); }
+    #mobile-menu .btn { width: 100%; justify-content: center; margin-top: 8px; }
+
+    /* ─────────────────────────────
+       HERO
+    ───────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 68px;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px 48px 60px 0;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--gold-line);
+      padding: 6px 14px;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+      width: fit-content;
+      animation: fadeUp 0.7s 0.1s both;
+    }
+    .hero-badge span { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+
+    .hero-title {
+      animation: fadeUp 0.7s 0.2s both;
+    }
+    .hero-title .italic { font-style: italic; color: var(--gold); }
+
+    .hero-desc {
+      margin-top: 20px;
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 400px;
+      line-height: 1.75;
+      animation: fadeUp 0.7s 0.3s both;
+    }
+
+    .hero-actions {
+      margin-top: 36px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.4s both;
+    }
+
+    .hero-stats {
+      margin-top: 52px;
+      display: flex;
+      gap: 40px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(245,240,232,0.1);
+      animation: fadeUp 0.7s 0.5s both;
+    }
+    .stat-val {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-lbl {
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      margin-top: 4px;
+    }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.8);
+      animation: imgReveal 1s 0.1s both;
+    }
+    .hero-right::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, var(--bg) 0%, transparent 35%);
+      pointer-events: none;
+    }
+
+    /* ─────────────────────────────
+       TRUST STRIP
+    ───────────────────────────── */
+    #trust {
+      background: var(--bg-2);
+      border-top: 1px solid rgba(245,240,232,0.06);
+      border-bottom: 1px solid rgba(245,240,232,0.06);
+      padding: 28px 0;
+    }
+    .trust-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .trust-stat {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .trust-stat svg {
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+    .trust-stat strong { color: var(--white); font-weight: 500; }
+    .trust-sep {
+      width: 1px; height: 32px;
+      background: rgba(245,240,232,0.1);
+    }
+    .trust-logos {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .trust-logos span {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: rgba(245,240,232,0.2);
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .logo-pill {
+      padding: 5px 14px;
+      border: 1px solid rgba(245,240,232,0.1);
+      border-radius: 100px;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      color: rgba(245,240,232,0.25);
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    /* ─────────────────────────────
+       HOW IT WORKS
+    ───────────────────────────── */
+    #how { background: var(--bg); }
+
+    .how-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+      gap: 24px;
+    }
+    .how-header p { max-width: 320px; font-size: 0.9rem; }
+
+    .how-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--gold-line);
+    }
+
+    .step {
+      background: var(--bg);
+      padding: 40px 32px;
+      position: relative;
+      transition: background var(--transition);
+    }
+    .step:hover { background: var(--bg-2); }
+
+    .step-n {
+      font-family: var(--serif);
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: rgba(201,168,76,0.12);
+      line-height: 1;
+      margin-bottom: 20px;
+      transition: color var(--transition);
+    }
+    .step:hover .step-n { color: rgba(201,168,76,0.25); }
+
+    .step-icon {
+      width: 44px; height: 44px;
+      border: 1px solid var(--gold-line);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .step:hover .step-icon {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+    .step-icon svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    .step h3 {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+    .step p { font-size: 0.85rem; color: var(--muted); font-weight: 300; line-height: 1.7; }
+
+    /* ─────────────────────────────
+       PRODUCTS
+    ───────────────────────────── */
+    #products { background: var(--bg-2); }
+
+    .products-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 48px;
+      gap: 20px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .product-card {
+      background: var(--bg-3);
+      border: 1px solid rgba(245,240,232,0.07);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .product-card:hover {
+      border-color: var(--gold-line);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+    }
+
+    .product-img {
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      position: relative;
+    }
+    .product-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      filter: brightness(0.85);
+    }
+    .product-card:hover .product-img img { transform: scale(1.04); }
+
+    .product-tag {
+      position: absolute;
+      top: 12px; left: 12px;
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: rgba(14,14,14,0.75);
+      backdrop-filter: blur(8px);
+      color: var(--gold);
+      padding: 4px 10px;
+      border: 1px solid var(--gold-line);
+    }
+
+    .product-body { padding: 18px; }
+
+    .product-name {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 400;
+      margin-bottom: 4px;
+    }
+
+    .product-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-weight: 300;
+    }
+
+    .product-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .product-price {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: var(--gold);
+    }
+    .product-price sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-family: var(--sans);
+      vertical-align: middle;
+    }
+
+    .product-mrp {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .btn-rent {
+      width: 100%;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid var(--gold-line);
+      color: var(--white);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      padding: 10px;
+      text-transform: uppercase;
+      font-family: var(--sans);
+      font-weight: 400;
+      cursor: pointer;
+      border-radius: var(--radius);
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+    .btn-rent:hover {
+      background: var(--gold);
+      color: var(--bg);
+      border-color: var(--gold);
+    }
+    .btn-rent:active { transform: scale(0.98); }
+
+    /* ─────────────────────────────
+       PLANS
+    ───────────────────────────── */
+    #plans { background: var(--bg); }
+
+    .plans-header { text-align: center; max-width: 480px; margin: 0 auto 52px; }
+    .plans-header .gold-line { margin: 20px auto; }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .plan {
+      border: 1px solid rgba(245,240,232,0.1);
+      border-radius: var(--radius);
+      padding: 40px 36px;
+      background: var(--bg-2);
+      position: relative;
+      transition: border-color var(--transition);
+    }
+    .plan:hover { border-color: var(--gold-line); }
+
+    .plan.featured {
+      border-color: var(--gold);
+      background: linear-gradient(145deg, rgba(201,168,76,0.07), var(--bg-2));
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -1px; left: 50%; transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--bg);
+      font-size: 0.58rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 4px 14px;
+    }
+
+    .plan-name {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 300;
+      margin-bottom: 6px;
+    }
+    .plan-sub { font-size: 0.8rem; color: var(--muted); font-weight: 300; margin-bottom: 24px; }
+
+    .plan-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .plan-amount {
+      font-family: var(--serif);
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .plan-per { font-size: 0.8rem; color: var(--muted); font-weight: 300; }
+    .plan-save {
+      display: inline-block;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      background: var(--gold-soft);
+      color: var(--gold);
+      padding: 3px 10px;
+      margin-bottom: 24px;
+    }
+
+    .plan-features {
+      border-top: 1px solid rgba(245,240,232,0.08);
+      padding-top: 20px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .plan-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 300;
+    }
+    .plan-feature svg {
+      flex-shrink: 0;
+      width: 14px; height: 14px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 2;
+      margin-top: 2px;
+    }
+
+    .plan .btn { width: 100%; justify-content: center; }
+
+    /* ─────────────────────────────
+       WHY US
+    ───────────────────────────── */
+    #why {
+      background: var(--bg-2);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 540px;
+    }
+
+    .why-img-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    .why-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.6);
+    }
+    .why-img-wrap::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, transparent 60%, var(--bg-2));
+    }
+
+    .why-content {
+      padding: 72px 56px 72px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .why-points {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .why-point {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(245,240,232,0.07);
+    }
+    .why-point:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .why-point-icon {
+      flex-shrink: 0;
+      width: 40px; height: 40px;
+      border: 1px solid var(--gold-line);
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 2px;
+    }
+    .why-point-icon svg {
+      width: 16px; height: 16px;
+      stroke: var(--gold); fill: none;
+      stroke-width: 1.5;
+    }
+
+    .why-point-title {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 400;
+      margin-bottom: 3px;
+    }
+    .why-point-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* ─────────────────────────────
+       TESTIMONIALS
+    ───────────────────────────── */
+    #testimonials { background: var(--bg); }
+
+    .testi-header { text-align: center; margin-bottom: 48px; }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .testi-card {
+      background: var(--bg-2);
+      border: 1px solid rgba(245,240,232,0.07);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .testi-card:hover {
+      border-color: var(--gold-line);
+      transform: translateY(-3px);
+    }
+
+    .stars {
+      display: flex; gap: 3px;
+      margin-bottom: 16px;
+    }
+    .stars span { color: var(--gold); font-size: 0.8rem; }
+
+    .testi-text {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    .testi-person {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(245,240,232,0.07);
+    }
+    .testi-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--gold-line);
+    }
+    .testi-name { font-size: 0.84rem; font-weight: 500; }
+    .testi-loc  { font-size: 0.72rem; color: var(--gold); font-weight: 300; }
+
+    /* ─────────────────────────────
+       FINAL CTA
+    ───────────────────────────── */
+    #cta {
+      background: var(--bg-2);
+      border-top: 1px solid var(--gold-line);
+      padding: 100px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #cta::before {
+      content: 'VELOURA';
+      font-family: var(--serif);
+      font-size: 18vw;
+      font-weight: 300;
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      color: rgba(201,168,76,0.025);
+      pointer-events: none;
+      white-space: nowrap;
+      letter-spacing: 0.1em;
+    }
+    .cta-inner { position: relative; z-index: 1; }
+
+    .cta-eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .cta-title {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4.5vw, 4rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .cta-title em { font-style: italic; color: var(--gold); }
+
+    .cta-sub {
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 420px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    .cta-note {
+      margin-top: 18px;
+      font-size: 0.73rem;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    /* ─────────────────────────────
+       FOOTER
+    ───────────────────────────── */
+    footer {
+      background: #0A0A0A;
+      border-top: 1px solid rgba(245,240,232,0.07);
+      padding: 52px 0 28px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand-logo {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .footer-brand-logo span { font-style: italic; }
+
+    .footer-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.7;
+      max-width: 240px;
+      margin-bottom: 20px;
+    }
+
+    .footer-socials {
+      display: flex; gap: 10px;
+    }
+    .footer-social {
+      width: 34px; height: 34px;
+      border: 1px solid rgba(245,240,232,0.1);
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .footer-social:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+    .footer-social svg {
+      width: 13px; height: 13px;
+      stroke: var(--muted); fill: none; stroke-width: 1.5;
+      transition: stroke var(--transition);
+    }
+    .footer-social:hover svg { stroke: var(--gold); }
+
+    .footer-col-title {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+    .footer-col-links {
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .footer-col-links a {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 300;
+      transition: color var(--transition);
+    }
+    .footer-col-links a:hover { color: var(--white); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(245,240,232,0.07);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .footer-copy, .footer-credit {
+      font-size: 0.72rem;
+      color: rgba(245,240,232,0.22);
+      font-weight: 300;
+    }
+
+    /* ─────────────────────────────
+       KEYFRAMES
+    ───────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes imgReveal {
+      from { opacity: 0; transform: scale(1.03); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ─────────────────────────────
+       RESPONSIVE
+    ───────────────────────────── */
+    @media (max-width: 1024px) {
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top   { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+
+    @media (max-width: 860px) {
+      #hero { grid-template-columns: 1fr; min-height: auto; padding-top: 68px; }
+      .hero-right { display: none; }
+      .hero-left  { padding: 52px 0; }
+
+      .how-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .how-steps  { grid-template-columns: 1fr; }
+
+      .plans-grid { grid-template-columns: 1fr; max-width: 440px; }
+
+      #why { grid-template-columns: 1fr; }
+      .why-img-wrap { min-height: 280px; }
+      .why-content  { padding: 52px 24px; }
+
+      .testi-grid { grid-template-columns: 1fr; }
+
+      .nav-links, .nav-cta-desktop { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    @media (max-width: 600px) {
+      .section    { padding: 64px 0; }
+      .product-grid { grid-template-columns: 1fr; }
+      .trust-inner { flex-direction: column; align-items: flex-start; }
+      .trust-sep   { display: none; }
+      .footer-top  { grid-template-columns: 1fr; }
+      .hero-stats  { gap: 28px; }
+      .how-steps   { gap: 0; }
+      .why-content { padding: 48px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════
+       NAVBAR
+  ════════════════════════════ -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo">Vel<span>oura</span></a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#how"      data-section="how">How It Works</a></li>
+          <li><a href="#products" data-section="products">Browse</a></li>
+          <li><a href="#plans"    data-section="plans">Plans</a></li>
+          <li><a href="#why"      data-section="why">About</a></li>
+        </ul>
+
+        <a href="#cta" class="btn btn-gold nav-cta-desktop">Start Renting</a>
+
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu">
+    <a href="#how"      onclick="closeMobileMenu()">How It Works</a>
+    <a href="#products" onclick="closeMobileMenu()">Browse Jewelry</a>
+    <a href="#plans"    onclick="closeMobileMenu()">Plans & Pricing</a>
+    <a href="#why"      onclick="closeMobileMenu()">Why Veloura</a>
+    <a href="#cta" class="btn btn-gold" onclick="closeMobileMenu()">Start Renting</a>
+  </div>
+
+
+  <!-- ════════════════════════════
+       HERO
+  ════════════════════════════ -->
+  <section id="hero">
+    <div class="container" style="display:contents;">
+      <div class="hero-left container">
+        <div class="hero-badge">
+          <span></span>
+          Now live in Mumbai &amp; Pune
+        </div>
+
+        <h1 class="heading heading-xl hero-title">
+          Luxury Jewelry,<br>
+          <span class="italic">Without the<br>Price Tag.</span>
+        </h1>
+
+        <p class="hero-desc">
+          Rent premium jewelry for weddings, sangeets, and parties. 
+          Look extraordinary — without the lifetime commitment.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-gold">Browse Collection</a>
+          <a href="#how" class="btn btn-outline">How It Works</a>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <div class="stat-val">500+</div>
+            <div class="stat-lbl">Curated Pieces</div>
+          </div>
+          <div>
+            <div class="stat-val">50%</div>
+            <div class="stat-lbl">Average Savings</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <img
+          src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1000&q=80"
+          alt="Luxury Jewelry"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════
+       TRUST STRIP
+  ════════════════════════════ -->
+  <div id="trust">
+    <div class="container">
+      <div class="trust-inner">
+
+        <div class="trust-stat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          <span><strong>500+</strong> happy customers</span>
+        </div>
+
+        <div class="trust-sep"></div>
+
+        <div class="trust-stat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <span><strong>4.9 / 5</strong> average rating</span>
+        </div>
+
+        <div class="trust-sep"></div>
+
+        <div class="trust-stat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Every rental <strong>fully insured</strong></span>
+        </div>
+
+        <div class="trust-sep"></div>
+
+        <div class="trust-logos">
+          <span>As seen in</span>
+          <div class="logo-pill">Vogue India</div>
+          <div class="logo-pill">The Hindu</div>
+          <div class="logo-pill">YourStory</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════
+       HOW IT WORKS
+  ════════════════════════════ -->
+  <section id="how" class="section">
+    <div class="container">
+
+      <div class="how-header">
+        <div class="reveal">
+          <span class="label">The Process</span>
+          <h2 class="heading heading-lg">Three steps to rent.</h2>
+        </div>
+        <p class="body-text reveal" style="transition-delay:.1s">
+          From browsing to wearing your dream jewelry — done in minutes.
+        </p>
+      </div>
+
+      <div class="how-steps">
+        <div class="step reveal" style="transition-delay:.05s">
+          <div class="step-n">01</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </div>
+          <h3>Choose Your Piece</h3>
+          <p>Browse 500+ curated pieces by occasion, metal, or price. Reserve your pick instantly.</p>
+        </div>
+
+        <div class="step reveal" style="transition-delay:.12s">
+          <div class="step-n">02</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <h3>Delivered to You</h3>
+          <p>We deliver in a signature Veloura box. Same-day available in Mumbai. Insured, clean, ready to wear.</p>
+        </div>
+
+        <div class="step reveal" style="transition-delay:.2s">
+          <div class="step-n">03</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3>Return Effortlessly</h3>
+          <p>Schedule a free pickup after your event. No cleaning needed. We handle everything.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════
+       FEATURED PRODUCTS
+  ════════════════════════════ -->
+  <section id="products" class="section">
+    <div class="container">
+
+      <div class="products-header">
+        <div class="reveal">
+          <span class="label">The Edit</span>
+          <h2 class="heading heading-lg">Featured Pieces</h2>
+        </div>
+        <a href="#cta" class="btn btn-ghost reveal" style="transition-delay:.1s;white-space:nowrap;">View All →</a>
+      </div>
+
+      <div class="product-grid">
+
+        <!-- Card 1 -->
+        <div class="product-card reveal" style="transition-delay:.05s">
+          <div class="product-img">
+            <img
+              src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500&q=75"
+              alt="Rani Bridal Set"
+              loading="lazy"
+            />
+            <div class="product-tag">Bridal</div>
+          </div>
+          <div class="product-body">
+            <div class="product-name">Rani Kundan Bridal Set</div>
+            <div class="product-meta">Necklace · Earrings · Maang Tikka &nbsp;·&nbsp; 4–7 days</div>
+            <div class="product-price-row">
+              <div class="product-price">₹2,499 <sub>/ rental</sub></div>
+              <div class="product-mrp">MRP ₹58,000</div>
+            </div>
+            <button class="btn-rent">Rent Now</button>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="product-card reveal" style="transition-delay:.1s">
+          <div class="product-img">
+            <img
+              src="https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?w=500&q=75"
+              alt="Polki Necklace"
+              loading="lazy"
+            />
+            <div class="product-tag">Traditional</div>
+          </div>
+          <div class="product-body">
+            <div class="product-name">Polki Statement Necklace</div>
+            <div class="product-meta">Necklace · Earrings &nbsp;·&nbsp; 4–7 days</div>
+            <div class="product-price-row">
+              <div class="product-price">₹1,299 <sub>/ rental</sub></div>
+              <div class="product-mrp">MRP ₹34,000</div>
+            </div>
+            <button class="btn-rent">Rent Now</button>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="product-card reveal" style="transition-delay:.15s">
+          <div class="product-img">
+            <img
+              src="https://images.unsplash.com/photo-1635767798638-3e25273a8236?w=500&q=75"
+              alt="Chandelier Earrings"
+              loading="lazy"
+            />
+            <div class="product-tag">Party Wear</div>
+          </div>
+          <div class="product-body">
+            <div class="product-name">Gold Chandelier Drops</div>
+            <div class="product-meta">Earrings &nbsp;·&nbsp; 3–5 days</div>
+            <div class="product-price-row">
+              <div class="product-price">₹599 <sub>/ rental</sub></div>
+              <div class="product-mrp">MRP ₹12,500</div>
+            </div>
+            <button class="btn-rent">Rent Now</button>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="product-card reveal" style="transition-delay:.2s">
+          <div class="product-img">
+            <img
+              src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500&q=75"
+              alt="Diamond Cocktail Ring"
+              loading="lazy"
+            />
+            <div class="product-tag">Statement</div>
+          </div>
+          <div class="product-body">
+            <div class="product-name">Diamond Cocktail Ring</div>
+            <div class="product-meta">Ring &nbsp;·&nbsp; 3–5 days</div>
+            <div class="product-price-row">
+              <div class="product-price">₹849 <sub>/ rental</sub></div>
+              <div class="product-mrp">MRP ₹22,000</div>
+            </div>
+            <button class="btn-rent">Rent Now</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════
+       PLANS
+  ════════════════════════════ -->
+  <section id="plans" class="section">
+    <div class="container">
+
+      <div class="plans-header reveal">
+        <span class="label">Membership</span>
+        <h2 class="heading heading-lg">Simple, honest pricing.</h2>
+        <div class="gold-line"></div>
+        <p class="body-text">No hidden fees. Cancel anytime.</p>
+      </div>
+
+      <div class="plans-grid">
+
+        <!-- Basic -->
+        <div class="plan reveal" style="transition-delay:.08s">
+          <div class="plan-name">Basic</div>
+          <div class="plan-sub">Perfect for occasional renters</div>
+          <div class="plan-price-row">
+            <div class="plan-amount">₹1,499</div>
+            <div class="plan-per">/ month</div>
+          </div>
+          <ul class="plan-features">
+            <li class="plan-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              1 piece per month, swap anytime
+            </li>
+            <li class="plan-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              Access to 300+ curated pieces
+            </li>
+            <li class="plan-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              Free doorstep delivery
+            </li>
+            <li class="plan-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              Basic insurance included
+            </li>
+          </ul>
+          <a href="#cta" class="btn btn-outline">Get Started</a>
+        </div>
+
+        <!-- Premium -->
+        <div class="plan featured reveal" style="transition-delay:.16s">
+          <div class="plan-badge">Most Popular</div>
+          <div class="plan-name">Premium</div>
+          <div class="plan-sub">For the event-driven fashionista</div>
+          <div class="plan-price-row">
+            <div class="plan-amount">₹3,499</div>
+            <div class="plan-per">/ month</div>
+          </div>
+          <div class="plan-save">Save ₹800 vs pay-per-rent</div>
+          <ul class="plan-features">
+            <li class="plan-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              3 pieces simultaneously
+            </li>
+            <li class="plan-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              Access to exclusive designer pieces
+            </li>
+            <li class="plan-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              Personal stylist consultation
+            </li>
+            <li class="plan-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              Express delivery + full insurance
+            </li>
+          </ul>
+          <a href="#cta" class="btn btn-gold">Start Premium</a>
+        </div>
+
+      </div>
+
+      <p class="body-text" style="text-align:center; margin-top:24px; font-size:0.8rem;">
+        Or rent without a plan — from <strong style="color:var(--white)">₹599 / rental.</strong>
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════
+       WHY US
+  ════════════════════════════ -->
+  <section id="why">
+    <div class="why-img-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=75"
+        alt="Why Veloura"
+        loading="lazy"
+      />
+    </div>
+
+    <div class="why-content">
+      <span class="label">Why Veloura</span>
+      <h2 class="heading heading-lg reveal">More than jewelry.<br><em>A smarter choice.</em></h2>
+
+      <div class="why-points">
+
+        <div class="why-point reveal" style="transition-delay:.08s">
+          <div class="why-point-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div>
+            <div class="why-point-title">Save up to 50%</div>
+            <div class="why-point-desc">Access ₹50,000 sets for a fraction of the retail price. Luxury without the debt.</div>
+          </div>
+        </div>
+
+        <div class="why-point reveal" style="transition-delay:.14s">
+          <div class="why-point-icon">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </div>
+          <div>
+            <div class="why-point-title">New arrivals every week</div>
+            <div class="why-point-desc">Never repeat a look. Fresh designs for mehndis, sangeets, receptions, and parties.</div>
+          </div>
+        </div>
+
+        <div class="why-point reveal" style="transition-delay:.2s">
+          <div class="why-point-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div class="why-point-title">Fully insured, every time</div>
+            <div class="why-point-desc">Wear with confidence. Damage and theft coverage is included in every rental.</div>
+          </div>
+        </div>
+
+        <div class="why-point reveal" style="transition-delay:.26s">
+          <div class="why-point-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div>
+            <div class="why-point-title">Sustainable fashion</div>
+            <div class="why-point-desc">Renting reduces waste. Look good, feel good — and make a better choice for the planet.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════
+       TESTIMONIALS
+  ════════════════════════════ -->
+  <section id="testimonials" class="section">
+    <div class="container">
+
+      <div class="testi-header reveal">
+        <span class="label">Stories</span>
+        <h2 class="heading heading-lg">What our members say</h2>
+      </div>
+
+      <div class="testi-grid">
+
+        <div class="testi-card reveal" style="transition-delay:.07s">
+          <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="testi-text">"Wore a Kundan set worth ₹45,000 to my cousin's wedding. Everyone asked where I bought it. Best ₹1,800 I ever spent."</p>
+          <div class="testi-person">
+            <img class="testi-avatar" src="https://images.unsplash.com/photo-1494790108755-2616b612b830?w=80&q=70" alt="Priya" loading="lazy" />
+            <div>
+              <div class="testi-name">Priya Mehta</div>
+              <div class="testi-loc">Wedding Guest · Mumbai</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card reveal" style="transition-delay:.14s">
+          <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="testi-text">"Had a sangeet, mehndi, and reception in one month. Looked different and stunning at each one. Premium plan is 100% worth it."</p>
+          <div class="testi-person">
+            <img class="testi-avatar" src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=80&q=70" alt="Ananya" loading="lazy" />
+            <div>
+              <div class="testi-name">Ananya Singh</div>
+              <div class="testi-loc">Premium Member · Delhi</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card reveal" style="transition-delay:.21s">
+          <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="testi-text">"Arrived in a beautiful box, perfectly packaged. Pickup was seamless. Genuinely felt like a luxury brand experience."</p>
+          <div class="testi-person">
+            <img class="testi-avatar" src="https://images.unsplash.com/photo-1521146764736-56c929d59c83?w=80&q=70" alt="Roshni" loading="lazy" />
+            <div>
+              <div class="testi-name">Roshni Kapoor</div>
+              <div class="testi-loc">Pay-Per-Rent · Pune</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════
+       FINAL CTA
+  ════════════════════════════ -->
+  <section id="cta">
+    <div class="container cta-inner reveal">
+      <p class="cta-eyebrow">Start Today</p>
+      <h2 class="cta-title">
+        Your next event,<br><em>unforgettable.</em>
+      </h2>
+      <p class="cta-sub">Join hundreds of women who rent luxury jewelry instead of buying it. First rental ships free.</p>
+      <a href="#products" class="btn btn-gold" style="font-size:0.82rem; padding:16px 40px;">Start Renting Today</a>
+      <p class="cta-note">No membership required · Free delivery on first order · Cancel anytime</p>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════
+       FOOTER
+  ════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+
+        <div>
+          <span class="footer-brand-logo">Vel<span>oura</span></span>
+          <p class="footer-desc">India's most elegant jewelry rental platform. Luxury for every occasion, without the lifelong commitment.</p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#" class="footer-social" aria-label="Pinterest">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.22-5.17 1.22-5.17s-.31-.62-.31-1.54c0-1.45.84-2.53 1.88-2.53.89 0 1.32.67 1.32 1.47 0 .9-.57 2.24-.87 3.48-.25 1.04.52 1.89 1.54 1.89 1.85 0 3.1-2.37 3.1-5.17 0-2.14-1.44-3.74-4.04-3.74-2.94 0-4.77 2.2-4.77 4.65 0 .84.24 1.44.62 1.9.17.2.19.28.13.51-.04.17-.14.58-.18.74-.06.23-.24.31-.44.23-1.23-.5-1.81-1.85-1.81-3.37 0-2.5 2.1-5.51 6.26-5.51 3.35 0 5.56 2.43 5.56 5.04 0 3.45-1.91 6.02-4.73 6.02-.95 0-1.84-.51-2.14-1.09 0 0-.51 2.02-.62 2.42-.19.72-.56 1.44-.91 2 .82.24 1.69.37 2.59.37 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+            </a>
+            <a href="#" class="footer-social" aria-label="Twitter">
+              <svg viewBox="0 0 24 24"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Company</p>
+          <ul class="footer-col-links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Our Story</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Rent</p>
+          <ul class="footer-col-links">
+            <li><a href="#">Bridal Sets</a></li>
+            <li><a href="#">Party Wear</a></li>
+            <li><a href="#">Traditional</a></li>
+            <li><a href="#">Statement Pieces</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Support</p>
+          <ul class="footer-col-links">
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Rental Policy</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Partner With Us</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2025 Veloura. All rights reserved. — Group 14, Commercial Entrepreneurship.</span>
+        <span class="footer-credit">Designed with precision ✦</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ════════════════════════════
+       JS — Minimal & Clean
+  ════════════════════════════ -->
+  <script>
+    // ── Navbar scroll state ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // ── Active nav link on scroll ──
+    const sections = ['how', 'products', 'plans', 'why'];
+    const navAnchors = document.querySelectorAll('.nav-links a[data-section]');
+
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navAnchors.forEach(a => {
+            a.classList.toggle('active', a.dataset.section === entry.target.id);
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) sectionObserver.observe(el);
+    });
+
+    // ── Scroll reveal ──
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ── Mobile menu ──
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // ── Smooth close on outside click ──
+    document.addEventListener('click', e => {
+      if (mobileMenu.classList.contains('open') && !mobileMenu.contains(e.target) && !hamburger.contains(e.target)) {
+        closeMobileMenu();
+      }
+    });
+
+    // ── Rent Now button feedback ──
+    document.querySelectorAll('.btn-rent').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const original = this.textContent;
+        this.textContent = 'Added ✓';
+        this.style.background = 'var(--gold)';
+        this.style.color = 'var(--bg)';
+        this.style.borderColor = 'var(--gold)';
+        setTimeout(() => {
+          this.textContent = original;
+          this.style.background = '';
+          this.style.color = '';
+          this.style.borderColor = '';
+        }, 1800);
+      });
+    });
+  </script>
+
+</body>
+</html>
